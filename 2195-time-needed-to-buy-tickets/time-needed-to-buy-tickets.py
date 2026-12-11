@@ -1,17 +1,14 @@
-from collections import deque
 class Solution:
-    def timeRequiredToBuy(self, tickets: list[int], k: int) -> int:
-        q = deque()
+    def timeRequiredToBuy(self, tickets: List[int], k: int) -> int:
+        total = 0
+        need = tickets[k]
+
         for i in range(len(tickets)):
-            q.append(i)
-        time = 0
-        while q:
-            x = q.popleft()
-            tickets[x] -= 1
-            time += 1
-            if tickets[x] >0:
-                q.append(x)
-            if x == k and tickets[x] == 0:
-                return time
-            
-        
+
+            if i <= k:
+                total += min(tickets[i], need)
+
+            else:
+                total += min(tickets[i], need - 1)
+
+        return total
